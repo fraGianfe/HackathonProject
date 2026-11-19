@@ -11,7 +11,7 @@ public class JavaInvitationRepository implements InvitationRepository {
     @Override
     public Optional<Invitation> findById(InvitationId id) {
         for(Invitation entity: invitations){
-            if(id.equals(entity.getInvitationId()) return Optional.of(entity);
+            if(id.equals(entity.getInvitationId())) return Optional.of(entity);
         }
 
         return Optional.empty();

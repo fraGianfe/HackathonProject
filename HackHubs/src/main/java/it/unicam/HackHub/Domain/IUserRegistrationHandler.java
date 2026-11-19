@@ -1,11 +1,10 @@
 package it.unicam.HackHub.Domain;
 import java.util.regex.Pattern;
 
+import static it.unicam.HackHub.Domain.UserRegistrationHandler.EMAIL_PATTERN;
+
 public interface IUserRegistrationHandler {
     User registerUser(String email, String password);
-
-    static final Pattern EMAIL_PATTERN =
-            Pattern.compile("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
 
     private void validate(String email, String password) {
         if (email == null || email.isBlank()) {

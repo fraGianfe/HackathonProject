@@ -2,14 +2,18 @@ package it.unicam.HackHub.Application;
 
 import it.unicam.HackHub.Application.DTO.SubmissionCommand;
 import it.unicam.HackHub.Domain.*;
-import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 public class SubmissionService implements ISubmissionService {
     private final HackathonRepository hackathonRep;
     private final UserRepository userRep;
 
-   @Override
+    public SubmissionService(HackathonRepository hackathonRep, UserRepository userRep) {
+        this.hackathonRep = hackathonRep;
+        this.userRep = userRep;
+    }
+
+    @Override
     public String sendSubmission(SubmissionCommand sendCommand) {
         Hackathon hackathon= getHackathon(sendCommand.hackathonId());
         Team team = getUser(sendCommand.userEmail()).getTeam();
@@ -19,7 +23,7 @@ public class SubmissionService implements ISubmissionService {
     }
 
     private User getUser(String email ){
-       return userRep.findById(email).orElseThrow(()->  throw new IllegalArgumentException("User not found"));
+       return userRep.findById(email).orElseThrow(()->throw new IllegalArgumentException("User not found"));
 
     }
 

@@ -1,7 +1,14 @@
 package it.unicam.HackHub.Domain;
 
+import java.util.regex.Pattern;
+
 public class UserRegistrationHandler implements IUserRegistrationHandler {
     private final UserRepository  userRepository;
+
+
+    static final Pattern EMAIL_PATTERN =
+            Pattern.compile("^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$");
+
 
     public UserRegistrationHandler(UserRepository userRepository) {
         this.userRepository = userRepository;
@@ -10,6 +17,7 @@ public class UserRegistrationHandler implements IUserRegistrationHandler {
     @Override
     public User registerUser(String email, String password) {
         validate(email, password);
+        String normalizedEmail = email.trim().toLowerCase();
         if (userRepository.findByEmail(email).isPresent()) {
             throw new InvalidCredentialsException(email);
         }
@@ -24,7 +32,7 @@ public class UserRegistrationHandler implements IUserRegistrationHandler {
         }
     }
 
-    private String hash(String password) { /* vedi nota sotto */ return password; }
+    private String hash(String password) { return password; }
 
 
 
