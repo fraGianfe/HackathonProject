@@ -1,5 +1,9 @@
 package it.unicam.HackHub.Domain;
 
-public interface UserRepository extends Save<User>, Find<User, String > {
+import java.util.Optional;
+
+public interface    UserRepository extends Save<User>, Find<User, String > {
+
+    Optional<Object> findByEmail(String email);
 
 }
