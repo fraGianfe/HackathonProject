@@ -30,10 +30,21 @@ public class User {
         this.name = name;
     }
 
-    public Optional<Team> getTeam() { return Optional.ofNullable(team); }
-    public boolean isTeamMember() { return team != null; }
+    public synchronized Optional<Team> getTeam() { return Optional.ofNullable(team); }
+    public synchronized boolean isTeamMember() { return team != null; }
 
-    public void setTeam(Team team) {
+    public synchronized void setTeam(Team team) {
+        if (this.team == team) {
+            return;
+        }
+        if (team == null) {
+            this.team.removeMember(this);
+        } else if (!team.addMember(this)) {
+            throw new IllegalStateException("User cannot join this team");
+        }
+    }
+
+    final void updateTeam(Team team) {
         this.team = team;
     }
 
