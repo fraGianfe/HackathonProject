@@ -1,0 +1,21 @@
+package it.unicam.HackHub.Domain;
+
+import java.util.Objects;
+
+public class FinalState implements HackathonState {
+    private final Hackathon hackathon;
+
+    public FinalState(Hackathon hackathon) {
+        this.hackathon = Objects.requireNonNull(hackathon, "hackathon");
+    }
+
+    @Override
+    public boolean registerTeam(Team team) {
+        return false;
+    }
+
+    @Override
+    public boolean addSubmission(Team team, Submission submission) {
+        return false;
+    }
+}
