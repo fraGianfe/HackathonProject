@@ -3,6 +3,7 @@ package it.unicam.HackHub.Domain;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.HashSet;
 import java.util.Set;
 
 import static it.unicam.HackHub.Domain.Invitation.Status.*;
@@ -15,6 +16,23 @@ class InvitationTest {
     private final InvitationId id = new InvitationId(team, receiver);
     private final LocalDate date = LocalDate.of(2026, 11, 24);
     private final Invitation invitation = new Invitation(id, date);
+
+    @Test
+    void equalsAndHashCode_keepOneInvitationPerIdAcrossDatesAndStatuses() {
+        InvitationId equivalentId = new InvitationId(new Team(team.getName()),
+                new User(receiver.getEmail(), "other-hash"));
+        Invitation duplicate = new Invitation(equivalentId, date.plusDays(1));
+        Set<Invitation> invitations = new HashSet<>();
+        assertTrue(invitations.add(invitation));
+
+        invitation.accept();
+
+        assertEquals(invitation, duplicate);
+        assertEquals(invitation.hashCode(), duplicate.hashCode());
+        assertFalse(invitations.add(duplicate));
+        assertNotEquals(invitation, new Invitation(new InvitationId(new Team("Other"), receiver), date));
+        assertSame(invitation, invitations.iterator().next());
+    }
 
     @Test
     void constructor_createsPendingInvitationWithIdAndDate() {

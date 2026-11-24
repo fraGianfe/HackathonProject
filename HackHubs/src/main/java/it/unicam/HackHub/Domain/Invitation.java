@@ -44,4 +44,14 @@ public class Invitation {
             throw new IllegalStateException("Invitation has already been resolved: " + status);
         }
     }
+
+    @Override
+    public final boolean equals(Object other) {
+        return this == other || (other instanceof Invitation invitation && id.equals(invitation.id));
+    }
+
+    @Override
+    public final int hashCode() {
+        return id.hashCode();
+    }
 }

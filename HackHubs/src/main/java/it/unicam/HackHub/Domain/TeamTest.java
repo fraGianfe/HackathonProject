@@ -2,6 +2,7 @@ package it.unicam.HackHub.Domain;
 
 import org.junit.jupiter.api.Test;
 
+import java.util.HashSet;
 import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -10,6 +11,31 @@ class TeamTest {
 
     private final Team team = new Team("Hackers");
     private final User member = new User("mario@example.com", "password-hash");
+
+    @Test
+    void equalsAndHashCode_useNameAndRemainStableWhenMembershipChanges() {
+        Team sameName = new Team(team.getName());
+        Set<Team> teams = new HashSet<>();
+        assertTrue(teams.add(team));
+
+        assertTrue(team.addMember(member));
+
+        assertEquals(team, sameName);
+        assertEquals(team.hashCode(), sameName.hashCode());
+        assertFalse(teams.add(sameName));
+        assertNotEquals(team, new Team("hackers"));
+        assertFalse(sameName.removeMember(member));
+        assertSame(team, member.getTeam().orElseThrow());
+    }
+
+    @Test
+    void equals_keepsUnnamedTeamsDistinct() {
+        Team unnamed = new Team();
+
+        assertEquals(unnamed, unnamed);
+        assertNotEquals(unnamed, new Team());
+        assertNotEquals(unnamed, team);
+    }
 
     @Test
     void addAndRemoveMember_updateBothSides() {

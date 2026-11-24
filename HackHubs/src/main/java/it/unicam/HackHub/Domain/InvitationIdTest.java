@@ -13,13 +13,13 @@ class InvitationIdTest {
     private final User receiver = new User("mario@example.com", "password-hash");
 
     @Test
-    void equalsAndHashCode_useTeamIdentityAndReceiverEmail() {
+    void equalsAndHashCode_useTeamNameAndReceiverEmail() {
         InvitationId id = new InvitationId(team, receiver);
-        InvitationId equivalent = new InvitationId(team, new User(receiver.getEmail(), "other-hash"));
+        InvitationId equivalent = new InvitationId(new Team(team.getName()), receiver);
 
         assertEquals(id, equivalent);
         assertEquals(id.hashCode(), equivalent.hashCode());
-        assertNotEquals(id, new InvitationId(new Team(team.getName()), receiver));
+        assertNotEquals(id, new InvitationId(new Team("Other"), receiver));
         assertNotEquals(id, new InvitationId(team, new User("paola@example.com", "password-hash")));
     }
 
@@ -32,7 +32,8 @@ class InvitationIdTest {
         receiver.setName("Mario");
         assertTrue(team.addMember(receiver));
 
-        InvitationId equivalent = new InvitationId(team, new User(receiver.getEmail(), "other-hash"));
+        InvitationId equivalent = new InvitationId(new Team(team.getName()),
+                new User(receiver.getEmail(), "other-hash"));
         assertEquals("invitation", values.get(equivalent));
     }
 

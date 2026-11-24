@@ -53,4 +53,14 @@ public class Team {
             }
         }
     }
+
+    @Override
+    public final boolean equals(Object other) {
+        return this == other || (other instanceof Team team && name != null && name.equals(team.name));
+    }
+
+    @Override
+    public final int hashCode() {
+        return name == null ? System.identityHashCode(this) : name.hashCode();
+    }
 }
