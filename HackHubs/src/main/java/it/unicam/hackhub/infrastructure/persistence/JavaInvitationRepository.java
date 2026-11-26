@@ -1,11 +1,9 @@
 package it.unicam.hackhub.infrastructure.persistence;
 
+import it.unicam.hackhub.domain.invitation.model.Invitation;
 import it.unicam.hackhub.domain.invitation.repository.InvitationRepository;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 public class JavaInvitationRepository implements InvitationRepository {
     private Set<Invitation> invitations = new HashSet<>();

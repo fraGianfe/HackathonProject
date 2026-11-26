@@ -1,10 +1,9 @@
 package it.unicam.hackhub.infrastructure.persistence;
 
+import it.unicam.hackhub.domain.team.model.Team;
 import it.unicam.hackhub.domain.team.repository.TeamRepository;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Optional;
+
+import java.util.*;
 
 public class JavaTeamRepository implements TeamRepository {
     private Set<Team> teams = new HashSet<>();

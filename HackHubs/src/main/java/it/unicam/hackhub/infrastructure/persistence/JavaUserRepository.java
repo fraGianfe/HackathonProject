@@ -1,11 +1,9 @@
 package it.unicam.hackhub.infrastructure.persistence;
 
+import it.unicam.hackhub.domain.user.model.User;
 import it.unicam.hackhub.domain.user.repository.UserRepository;
 
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 public class JavaUserRepository implements UserRepository {
     private Set<User> users = new HashSet<>();
@@ -43,4 +41,8 @@ public class JavaUserRepository implements UserRepository {
         return saved;
     }
 
+    @Override
+    public Optional<Object> findByEmail(String email) {
+        return Optional.empty();
+    }
 }
