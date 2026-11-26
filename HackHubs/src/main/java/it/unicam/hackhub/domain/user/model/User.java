@@ -21,7 +21,7 @@ private Team team;
     public String getPasswordHash() { return passwordHash; }
 
     public Optional<Team> getTeam() { return Optional.ofNullable(team); }
-    public boolean isTeamMember() { return team != null; }
+    public boolean isInTeam() { return team != null; }
 
 
 }
