@@ -1,5 +1,6 @@
 package it.unicam.hackhub.application.team;
 
+import it.unicam.hackhub.application.invitation.InvitationHandler;
 import it.unicam.hackhub.application.team.ITeamHandler;
 import it.unicam.hackhub.domain.hackathon.model.Hackathon;
 import it.unicam.hackhub.domain.hackathon.repository.HackathonRepository;
@@ -30,7 +31,7 @@ public class TeamHandler implements ITeamHandler {
         user.setRole(Role.TEAMMATE);
         userRepository.save(user);
 
-        invitationHandler.createInvitations(teamSaved, invitedUsers);
+        InvitationHandler.createInvitations(teamSaved, invitedUsers);
 
         return "Team created";
     }

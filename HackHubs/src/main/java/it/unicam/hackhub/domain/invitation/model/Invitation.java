@@ -17,7 +17,7 @@ private LocalDate  date;
         this.id = new InvitationId(team, invitee);
 
     }
-publiic void accept(){
+public void accept(){
         this.getId().accept();
     }
 

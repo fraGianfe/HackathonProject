@@ -2,6 +2,7 @@ package it.unicam.hackhub.domain.user.model;
 
 import it.unicam.hackhub.domain.team.model.Team;
 import it.unicam.hackhub.domain.utils.Role;
+import lombok.Getter;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -9,7 +10,9 @@ import java.util.Optional;
 public class User {
 
 private String name;
+@Getter
 private  String email;
+@Getter
 private  String password;
 private Role role = Role.UNASSIGNED;
 private Team team;
@@ -24,9 +27,6 @@ private Team team;
         this.email = email;
         this.password = password;
     }
-
-    public String getEmail() { return email; }
-    public String getPassword() { return password; }
 
 
     public boolean isInTeam() { return this.team != null; }
