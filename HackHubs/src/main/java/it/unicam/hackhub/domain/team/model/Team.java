@@ -17,7 +17,4 @@ private Set<User> members;
     }
 
 
-
-
-
 }

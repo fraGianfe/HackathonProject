@@ -7,6 +7,7 @@ import it.unicam.hackhub.application.dto.SubmissionCommand;
 import it.unicam.hackhub.domain.hackathon.model.Hackathon;
 import it.unicam.hackhub.domain.hackathon.repository.HackathonRepository;
 import it.unicam.hackhub.domain.team.model.Team;
+import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 public class SubmissionService implements ISubmissionService {
@@ -29,7 +30,6 @@ public class SubmissionService implements ISubmissionService {
 
     private User getUser(String email ){
        return userRep.findById(email).orElseThrow(()->throw new IllegalArgumentException("User not found"));
-
     }
 
     private Hackathon getHackathon(Long id){
